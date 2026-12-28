@@ -3,298 +3,1166 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AranSafe — Offline Encrypted Personal Document Vault</title>
-  <meta name="description" content="AranSafe is an offline-first, AES-256-GCM encrypted personal document vault for Android. Keep IDs, bank & card details, property deeds, insurance, certificates, and family records strictly on your phone and your own Google Drive." />
+  <title>AranSafe — Encrypted Personal Document Vault for Android</title>
+  <meta name="description" content="AranSafe is an offline-first encrypted personal document vault for Android. Store identity IDs, bank accounts, cards, property deeds, gold & silver, bonds, mutual funds, certificates, and insurance with SQLCipher, AES-256-GCM, and Google Drive backup." />
+  <meta property="og:title" content="AranSafe — Your Documents. Your Drive. Your Privacy." />
+  <meta property="og:description" content="Offline-first encrypted personal document vault for Android built with SQLCipher, Android Keystore AES-256-GCM, and private Google Drive backups." />
+  <meta property="og:image" content="playstore_assets/playstore_feature_graphic.png" />
+  <meta name="theme-color" content="#0B1C30" />
+  <link rel="icon" type="image/png" href="playstore_assets/playstore_icon_512.png" />
   <style>
     :root {
-      --bg: #0b1c30;
-      --surface: #102a43;
-      --surface-light: #19324b;
-      --emerald: #10b981;
-      --mint: #4edea3;
-      --text: #f8fafc;
-      --muted: #9cacc5;
-      --border: #253d56;
+      --navy-950: #071320;
+      --navy-900: #0B1C30;
+      --navy-800: #102A43;
+      --navy-700: #193754;
+      --emerald-600: #059669;
+      --emerald-500: #10B981;
+      --mint-300: #4EDEA3;
+      --mint-50: #ECFDF5;
+      --slate-900: #0F172A;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748B;
+      --slate-200: #E2E8F0;
+      --slate-100: #F1F5F9;
+      --slate-50: #F8FAFC;
+      --white: #FFFFFF;
+      --max: 1120px;
+      --radius: 16px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at top, #143250 0%, var(--bg) 55%);
-      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--slate-900);
+      background: var(--white);
       line-height: 1.6;
-      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
 
+    a { color: inherit; }
+
     .container {
-      max-width: 960px;
+      width: 100%;
+      max-width: var(--max);
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    header {
-      padding: 28px 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    /* Navigation */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 28, 48, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
+    .nav {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
-      font-size: 1.35rem;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--white);
       font-weight: 700;
+      font-size: 1.15rem;
       letter-spacing: -0.02em;
-      color: var(--text);
-      text-decoration: none;
     }
 
-    .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--surface-light);
-      border: 1px solid var(--border);
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: block;
+    }
+
+    .nav-links {
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 1.15rem;
+      gap: 26px;
+      list-style: none;
     }
 
-    nav a {
-      color: var(--muted);
+    .nav-links a {
       text-decoration: none;
-      font-size: 0.95rem;
-      margin-left: 20px;
-      transition: color 0.15s;
+      color: #CBD5E1;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
     }
 
-    nav a:hover { color: var(--mint); }
+    .nav-links a:hover { color: var(--white); }
 
+    .nav-cta {
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: var(--emerald-500);
+      color: #022C22 !important;
+      font-weight: 600 !important;
+      font-size: 0.875rem !important;
+    }
+
+    .nav-cta:hover { background: var(--mint-300); }
+
+    /* Hero */
     .hero {
-      padding: 72px 0 56px;
-      text-align: center;
+      background: linear-gradient(180deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      color: var(--white);
+      padding: 76px 0 88px;
+      position: relative;
+      overflow: hidden;
     }
 
-    .badge {
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at 70% 35%, black 20%, transparent 72%);
+      -webkit-mask-image: radial-gradient(ellipse at 70% 35%, black 20%, transparent 72%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(78, 222, 163, 0.35);
-      color: var(--mint);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      margin-bottom: 24px;
-    }
-
-    .badge-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--emerald);
-    }
-
-    h1 {
-      font-size: clamp(2.2rem, 5vw, 3.25rem);
-      line-height: 1.15;
-      letter-spacing: -0.03em;
+      color: var(--mint-300);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       margin-bottom: 18px;
     }
 
-    .subtitle {
-      max-width: 660px;
-      margin: 0 auto 32px;
-      font-size: 1.1rem;
-      color: var(--muted);
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald-500);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22);
     }
 
-    .cta-row {
+    .hero h1 {
+      font-size: clamp(2.25rem, 4.4vw, 3.5rem);
+      line-height: 1.09;
+      letter-spacing: -0.035em;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero p.lead {
+      font-size: 1.08rem;
+      color: #CBD5E1;
+      max-width: 540px;
+      margin-bottom: 30px;
+      line-height: 1.65;
+    }
+
+    .hero-actions {
       display: flex;
-      gap: 14px;
-      justify-content: center;
       flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
     }
 
     .btn {
-      display: inline-block;
-      padding: 13px 26px;
-      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-size: 0.94rem;
       font-weight: 600;
-      font-size: 0.95rem;
       text-decoration: none;
-      transition: transform 0.15s, opacity 0.15s;
+      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
     }
 
-    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn:hover { transform: translateY(-1px); }
 
     .btn-primary {
-      background: var(--emerald);
-      color: #002114;
+      background: var(--emerald-500);
+      color: #022C22;
     }
 
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
+    .btn-primary:hover { background: var(--mint-300); }
+
+    .btn-outline-light {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.04);
     }
 
-    .grid {
+    .btn-outline-light:hover { border-color: rgba(255, 255, 255, 0.45); }
+
+    .hero-facts {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
-      margin: 24px 0 64px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      max-width: 540px;
     }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-    }
-
-    .card h3 {
+    .fact strong {
+      display: block;
       font-size: 1.05rem;
-      margin-bottom: 8px;
-      color: var(--text);
+      font-weight: 700;
+      color: var(--white);
     }
 
-    .card p {
-      font-size: 0.94rem;
-      color: var(--muted);
+    .fact span {
+      font-size: 0.82rem;
+      color: #94A3B8;
     }
 
-    .privacy-box {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(16, 42, 67, 0.9));
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      border-radius: 18px;
-      padding: 32px;
-      margin-bottom: 64px;
+    /* Layered Phone Mockup */
+    .phone-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 490px;
     }
 
-    .privacy-box h2 {
-      font-size: 1.4rem;
+    .phone-frame {
+      width: 264px;
+      background: #050D17;
+      border-radius: 38px;
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 32px 64px rgba(0, 0, 0, 0.45);
+      position: relative;
+      z-index: 2;
+    }
+
+    .phone-frame img {
+      width: 100%;
+      display: block;
+      border-radius: 28px;
+    }
+
+    .phone-back {
+      width: 220px;
+      position: absolute;
+      right: -8px;
+      top: 54px;
+      transform: rotate(6deg);
+      opacity: 0.86;
+      z-index: 1;
+      border-radius: 30px;
+      padding: 8px;
+    }
+
+    .phone-back img { border-radius: 22px; }
+
+    /* Trust Strip */
+    .trust-strip {
+      background: var(--slate-50);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 22px 0;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px 28px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--slate-600);
+    }
+
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .trust-item svg {
+      width: 18px;
+      height: 18px;
+      color: var(--emerald-600);
+      flex-shrink: 0;
+    }
+
+    /* Sections */
+    section { padding: 84px 0; }
+
+    .section-alt {
+      background: var(--slate-50);
+      border-top: 1px solid var(--slate-200);
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .section-dark {
+      background: var(--navy-900);
+      color: var(--white);
+    }
+
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 48px;
+    }
+
+    .section-kicker {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--emerald-600);
       margin-bottom: 10px;
     }
 
-    .privacy-box p {
-      color: var(--muted);
+    .section-dark .section-kicker { color: var(--mint-300); }
+
+    .section-head h2 {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .section-head p {
+      color: var(--slate-600);
+      font-size: 1.02rem;
+    }
+
+    .section-dark .section-head p { color: #CBD5E1; }
+
+    /* Categories Grid */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .cat-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 24px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .cat-card:hover {
+      border-color: #CBD5E1;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    .cat-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--slate-100);
+      color: var(--navy-800);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .cat-icon.emerald {
+      background: var(--mint-50);
+      color: var(--emerald-600);
+    }
+
+    .cat-icon svg { width: 20px; height: 20px; }
+
+    .cat-card h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--slate-900);
+    }
+
+    .cat-card p {
+      font-size: 0.9rem;
+      color: var(--slate-600);
       margin-bottom: 12px;
+    }
+
+    .cat-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--slate-600);
+      background: var(--slate-100);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    /* Two-column Feature Rows */
+    .feature-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .feature-list li {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .feature-list svg {
+      width: 20px;
+      height: 20px;
+      color: var(--emerald-600);
+      margin-top: 2px;
+    }
+
+    .feature-list strong {
+      display: block;
       font-size: 0.96rem;
+      color: var(--slate-900);
+      margin-bottom: 2px;
     }
 
-    .privacy-box a {
-      color: var(--mint);
+    .feature-list span {
+      font-size: 0.9rem;
+      color: var(--slate-600);
+    }
+
+    /* Security Architecture Table */
+    .sec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .sec-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .sec-card .layer-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--mint-300);
+      margin-bottom: 6px;
+    }
+
+    .sec-card h3 {
+      font-size: 1.04rem;
+      margin-bottom: 8px;
+      color: var(--white);
+    }
+
+    .sec-card p {
+      font-size: 0.9rem;
+      color: #CBD5E1;
+    }
+
+    .sec-note {
+      margin-top: 28px;
+      padding: 18px 22px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(78, 222, 163, 0.25);
+      color: #D1FAE5;
+      font-size: 0.92rem;
+    }
+
+    .sec-note strong { color: var(--white); }
+
+    /* Screenshots Gallery */
+    .shot-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .shot {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 16px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .shot img {
+      width: 100%;
+      border-radius: 10px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .shot span {
+      font-size: 0.84rem;
       font-weight: 600;
-      text-decoration: none;
+      color: var(--slate-700);
     }
 
-    .privacy-box a:hover { text-decoration: underline; }
+    /* Technical Specs */
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      overflow: hidden;
+    }
 
-    footer {
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 28px 0 40px;
-      color: var(--muted);
+    .specs-table th,
+    .specs-table td {
+      padding: 15px 20px;
+      text-align: left;
+      border-bottom: 1px solid var(--slate-200);
+      font-size: 0.93rem;
+    }
+
+    .specs-table tr:last-child th,
+    .specs-table tr:last-child td { border-bottom: none; }
+
+    .specs-table th {
+      width: 34%;
+      font-weight: 600;
+      color: var(--slate-700);
+      background: var(--slate-50);
+    }
+
+    .specs-table td {
+      color: var(--slate-900);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.88rem;
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 780px;
+      display: grid;
+      gap: 12px;
+    }
+
+    details.faq {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    details.faq summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--slate-900);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    details.faq summary::-webkit-details-marker { display: none; }
+
+    details.faq summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--slate-500);
+      flex-shrink: 0;
+    }
+
+    details.faq[open] summary::after { content: "−"; }
+
+    details.faq p {
+      margin-top: 12px;
+      font-size: 0.93rem;
+      color: var(--slate-600);
+      line-height: 1.65;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy-950);
+      color: #94A3B8;
+      padding: 48px 0 36px;
+      font-size: 0.88rem;
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-brand p {
+      max-width: 340px;
+      margin-top: 12px;
+      color: #94A3B8;
+      font-size: 0.88rem;
+    }
+
+    .footer-cols {
+      display: flex;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .footer-cols h4 {
+      color: var(--white);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+
+    .footer-cols ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .footer-cols a {
+      text-decoration: none;
+      color: #94A3B8;
+    }
+
+    .footer-cols a:hover { color: var(--mint-300); }
+
+    .footer-bottom {
+      padding-top: 22px;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
+      font-size: 0.82rem;
     }
 
-    footer a {
-      color: var(--muted);
-      text-decoration: none;
-      margin-left: 16px;
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .feature-split { grid-template-columns: 1fr; }
+      .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .shot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .phone-stage { min-height: 440px; }
+      .phone-back { right: 8%; }
     }
 
-    footer a:hover { color: var(--mint); }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { padding: 52px 0 64px; }
+      section { padding: 60px 0; }
+      .cat-grid,
+      .sec-grid { grid-template-columns: 1fr; }
+      .hero-facts { grid-template-columns: 1fr 1fr; }
+      .phone-back { display: none; }
+      .specs-table th { width: 44%; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
+
+  <!-- Navigation -->
+  <div class="nav-wrap">
+    <div class="container nav">
       <a class="brand" href="./">
-        <span class="brand-icon" aria-hidden="true">🛡️</span>
+        <img src="playstore_assets/playstore_icon_512.png" alt="AranSafe icon" />
         <span>AranSafe</span>
       </a>
-      <nav>
-        <a href="#features">Features</a>
-        <a href="#privacy">Privacy</a>
-        <a href="privacy_policy">Privacy Policy</a>
-      </nav>
-    </header>
-
-    <section class="hero">
-      <div class="badge">
-        <span class="badge-dot"></span>
-        <span>Offline-First Encrypted Vault for Android</span>
-      </div>
-      <h1>Your Documents. Your Drive. Your Privacy.</h1>
-      <p class="subtitle">
-        AranSafe keeps your family's identity documents, bank &amp; card details, property deeds, insurance policies,
-        certificates, and investments encrypted locally on your device — with optional automatic backups stored
-        strictly in your own Google Drive.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#features">Explore Features</a>
-        <a class="btn btn-secondary" href="privacy_policy">Read Privacy Policy</a>
-      </div>
-    </section>
-
-    <section id="features" class="grid">
-      <div class="card">
-        <h3>AES-256-GCM Local Encryption</h3>
-        <p>Every record, note, and attachment is encrypted on your phone using Android Keystore, a salted PBKDF2 master passphrase, and optional biometric unlock.</p>
-      </div>
-      <div class="card">
-        <h3>Organize Everything</h3>
-        <p>Dedicated forms for Identity IDs, Bank Accounts (with Indian IFSC lookup), Cards, Property folders, Gold &amp; Silver, Bonds &amp; PPF, Mutual Funds, Certificates, Insurance, and Warranties.</p>
-      </div>
-      <div class="card">
-        <h3>Built-in PDF Scanner</h3>
-        <p>Scan multi-page paper documents directly into encrypted PDFs stored inside your app-private vault using Google ML Kit Document Scanner.</p>
-      </div>
-      <div class="card">
-        <h3>Family Profiles &amp; Sharing</h3>
-        <p>Tag documents to family members (Self, Spouse, Children) and share read-only access to your encrypted Drive backup directly by email inside the app.</p>
-      </div>
-      <div class="card">
-        <h3>Expiry &amp; Premium Reminders</h3>
-        <p>Track passports, warranties, and insurance premium due dates with an upcoming 60-day view so renewals are never missed.</p>
-      </div>
-      <div class="card">
-        <h3>Automatic Google Drive Backup</h3>
-        <p>Optionally back up encrypted <code>.vault</code> archives to your own Google Drive daily using the non-sensitive <code>drive.file</code> scope. No developer servers ever touch your data.</p>
-      </div>
-    </section>
-
-    <section id="privacy" class="privacy-box">
-      <h2>Zero Developer Servers. Complete Control.</h2>
-      <p>
-        AranSafe (<code>com.mrwhiz.aransafe</code>) stores live data locally on your device. If you connect Google Drive,
-        AranSafe requests only the non-sensitive <code>drive.file</code> scope to manage the encrypted backup file it creates
-        inside your own Google Drive.
-      </p>
-      <p>
-        Questions or account deletion requests? Contact
-        <a href="mailto:mr.whiz1986@gmail.com">mr.whiz1986@gmail.com</a> or review our
-        <a href="privacy_policy">Privacy Policy &amp; Account Deletion Instructions</a>.
-      </p>
-    </section>
-
-    <footer>
-      <div>&copy; 2026 AranSafe by MrWhiz &middot; Package: <code>com.mrwhiz.aransafe</code></div>
-      <div>
-        <a href="privacy_policy">Privacy Policy</a>
-        <a href="mailto:mr.whiz1986@gmail.com">Contact Support</a>
-      </div>
-    </footer>
+      <ul class="nav-links">
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#screenshots">Screenshots</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a class="nav-cta" href="privacy_policy">Privacy Policy</a></li>
+      </ul>
+    </div>
   </div>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Offline-First Android Document Vault</span>
+        </div>
+        <h1>Your Documents. Your Drive. Your Privacy.</h1>
+        <p class="lead">
+          AranSafe keeps your family's identity documents, bank accounts, cards, property deeds, gold &amp; silver,
+          bonds, mutual funds, certificates, and insurance encrypted locally on your device — backed up exclusively
+          to your own Google Drive.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#features">Explore Capabilities</a>
+          <a class="btn btn-outline-light" href="#security">How Encryption Works</a>
+        </div>
+        <div class="hero-facts">
+          <div class="fact">
+            <strong>SQLCipher</strong>
+            <span>Full database encryption</span>
+          </div>
+          <div class="fact">
+            <strong>AES-256-GCM</strong>
+            <span>Hardware-backed Keystore</span>
+          </div>
+          <div class="fact">
+            <strong>Zero Servers</strong>
+            <span>Your phone &amp; Drive only</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone-stage">
+        <div class="phone-frame phone-back">
+          <img src="playstore_assets/screenshots/03_add_item_sheet.png" alt="AranSafe Add New Item Sheet" />
+        </div>
+        <div class="phone-frame">
+          <img src="playstore_assets/screenshots/01_home_dashboard.png" alt="AranSafe Home Dashboard" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Trust Strip -->
+  <div class="trust-strip">
+    <div class="container trust-row">
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        No Developer Cloud Storage
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        PBKDF2 310,000 Iterations
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+        Multi-Page PDF Scanner
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Built for Indian Families
+      </div>
+    </div>
+  </div>
+
+  <!-- Categories -->
+  <section id="categories">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Structured Vault Categories</div>
+        <h2>Purpose-built forms for every record a household keeps</h2>
+        <p>Every category opens a tailored form with fields specific to that document type — never a generic one-size-fits-all template.</p>
+      </div>
+
+      <div class="cat-grid">
+        <div class="cat-card">
+          <div class="cat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M14 10h4M14 14h3"/></svg>
+          </div>
+          <h3>Identity Documents</h3>
+          <p>Masked numbers with issuing authority hints tailored to each Indian ID format.</p>
+          <div class="cat-tags">
+            <span class="tag">Passport</span>
+            <span class="tag">Aadhaar</span>
+            <span class="tag">PAN</span>
+            <span class="tag">Driving Licence</span>
+            <span class="tag">Voter ID</span>
+            <span class="tag">Ration Card</span>
+            <span class="tag">ABHA</span>
+            <span class="tag">APAAR</span>
+            <span class="tag">UDID</span>
+            <span class="tag">UAN</span>
+          </div>
+        </div>
+
+        <div class="cat-card">
+          <div class="cat-icon emerald">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/></svg>
+          </div>
+          <h3>Bank &amp; Cards</h3>
+          <p>Includes all major Indian banks (Public, Private, Small Finance, Payments, Foreign, Cooperative) with live IFSC bank &amp; branch auto-lookup.</p>
+          <div class="cat-tags">
+            <span class="tag">Bank Accounts</span>
+            <span class="tag">Debit Cards</span>
+            <span class="tag">Credit Cards</span>
+            <span class="tag">FD / RD</span>
+            <span class="tag">Loans &amp; OD</span>
+            <span class="tag">Prepaid Cards</span>
+          </div>
+        </div>
+
+        <div class="cat-card">
+          <div class="cat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+          </div>
+          <h3>Property (with Folders)</h3>
+          <p>Create custom folders per property — like a house or plot — to group deeds, tax receipts, and approvals together.</p>
+          <div class="cat-tags">
+            <span class="tag">Sale Deed</span>
+            <span class="tag">Title Deed</span>
+            <span class="tag">Patta / Khata</span>
+            <span class="tag">EC</span>
+            <span class="tag">Tax Receipt</span>
+            <span class="tag">RERA</span>
+            <span class="tag">Lease</span>
+          </div>
+        </div>
+
+        <div class="cat-card">
+          <div class="cat-icon emerald">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+          </div>
+          <h3>Gold &amp; Silver</h3>
+          <p>Record weight in grams, purity (22K / 24K / 925), purchase value, HUID/invoice number, and locker location.</p>
+          <div class="cat-tags">
+            <span class="tag">Jewellery</span>
+            <span class="tag">Coins &amp; Bars</span>
+            <span class="tag">SGB</span>
+            <span class="tag">Digital Gold</span>
+            <span class="tag">Gold ETF</span>
+          </div>
+        </div>
+
+        <div class="cat-card">
+          <div class="cat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2"/></svg>
+          </div>
+          <h3>Bonds &amp; Savings</h3>
+          <p>Track principal amount, interest rate, nominee, start date, and maturity date across long-term savings schemes.</p>
+          <div class="cat-tags">
+            <span class="tag">PPF</span>
+            <span class="tag">NSC</span>
+            <span class="tag">KVP</span>
+            <span class="tag">SSY</span>
+            <span class="tag">SCSS</span>
+            <span class="tag">RBI Bonds</span>
+            <span class="tag">EPF / NPS</span>
+          </div>
+        </div>
+
+        <div class="cat-card">
+          <div class="cat-icon emerald">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+          <h3>Mutual Funds &amp; Shares</h3>
+          <p>Keep folio numbers, Demat/Client IDs, invested amount, units, SIP notes, and nominee details neatly indexed.</p>
+          <div class="cat-tags">
+            <span class="tag">Equity / ELSS</span>
+            <span class="tag">Index / ETF</span>
+            <span class="tag">Demat</span>
+            <span class="tag">ESOP / RSU</span>
+            <span class="tag">IPO</span>
+          </div>
+        </div>
+
+        <div class="cat-card">
+          <div class="cat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <h3>Insurance</h3>
+          <p>Dedicated fields for Sum Insured, Premium Amount, Nominee, Next Premium Date, and automatic premium pay reminders.</p>
+          <div class="cat-tags">
+            <span class="tag">Health</span>
+            <span class="tag">Term Life</span>
+            <span class="tag">Motor</span>
+            <span class="tag">Home</span>
+            <span class="tag">Travel</span>
+            <span class="tag">Critical Illness</span>
+          </div>
+        </div>
+
+        <div class="cat-card">
+          <div class="cat-icon emerald">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </div>
+          <h3>Certificates</h3>
+          <p>25+ Indian certificate types plus a custom “Other” option so any official record fits cleanly.</p>
+          <div class="cat-tags">
+            <span class="tag">Birth / Marriage</span>
+            <span class="tag">10th / 12th</span>
+            <span class="tag">Degree</span>
+            <span class="tag">Caste / Income</span>
+            <span class="tag">Domicile</span>
+            <span class="tag">GST / Udyam</span>
+          </div>
+        </div>
+
+        <div class="cat-card">
+          <div class="cat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <h3>Warranties &amp; Secure Notes</h3>
+          <p>Track product invoices, serial numbers, warranty expiry dates, and distraction-free AES-encrypted private notes.</p>
+          <div class="cat-tags">
+            <span class="tag">Electronics</span>
+            <span class="tag">Appliances</span>
+            <span class="tag">Service Helpline</span>
+            <span class="tag">Private Notes</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Capabilities -->
+  <section id="features" class="section-alt">
+    <div class="container feature-split">
+      <div>
+        <div class="section-kicker">Everyday Convenience</div>
+        <h2 style="font-size: clamp(1.7rem, 2.8vw, 2.25rem); letter-spacing:-0.025em; line-height:1.2;">Designed to organize your entire family's vault — completely offline</h2>
+        <p style="color: var(--slate-600); margin-top: 12px;">No cloud accounts required to get started. Connect Google Drive whenever you want automatic encrypted backups and controlled family access.</p>
+
+        <ul class="feature-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <div>
+              <strong>Built-in Multi-Page PDF Scanner</strong>
+              <span>Powered by Google ML Kit Document Scanner — crop, enhance, and save up to 20 pages directly as an encrypted PDF inside your vault.</span>
+            </div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+            <div>
+              <strong>Family Member Tagging</strong>
+              <span>Manage profiles for Self, Spouse, Child 1–3, or custom family members and assign every document, bank account, policy, or asset to the right person.</span>
+            </div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <div>
+              <strong>60-Day Expiry &amp; Premium Reminders</strong>
+              <span>Instantly surface passports, IDs, warranties, FD/RD maturities, and insurance premiums due in the next 60 days — with 30d, 7d, and 1d reminder schedules.</span>
+            </div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+            <div>
+              <strong>Automatic Drive Backup &amp; In-App Family Sharing</strong>
+              <span>Daily encrypted <code>.vault</code> backups via Android WorkManager to your own Google Drive (<code>drive.file</code> scope). Grant or revoke read-only family email access directly inside the app.</span>
+            </div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <div>
+              <strong>Instant Offline Search &amp; Adaptive UI</strong>
+              <span>Search titles, holders, issuers, and categories locally with session-only recent searches. Supports Light, Dark, and System themes across phones and tablets.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div style="display:flex; justify-content:center;">
+        <div class="phone-frame" style="width:278px;">
+          <img src="playstore_assets/screenshots/08_reminders.png" alt="AranSafe Expiry Tracking and Reminders" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Security Architecture -->
+  <section id="security" class="section-dark">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Security Architecture</div>
+        <h2>Defense in depth — built so even we can't read your vault</h2>
+        <p>Every layer from disk storage to screen capture is engineered for strict local privacy without relying on developer-owned servers.</p>
+      </div>
+
+      <div class="sec-grid">
+        <div class="sec-card">
+          <div class="layer-label">Database Layer</div>
+          <h3>SQLCipher Full-DB Encryption</h3>
+          <p>The entire Room SQLite database (tables, schemas, indexes, categories, and dates) is encrypted at rest using a random 256-bit key wrapped inside Android Keystore.</p>
+        </div>
+        <div class="sec-card">
+          <div class="layer-label">Field &amp; File Layer</div>
+          <h3>Android Keystore AES-256-GCM</h3>
+          <p>Sensitive fields (titles, holder names, document numbers, authorities, folders, notes, filenames) and every PDF/image attachment are encrypted with unique 12-byte IVs and 128-bit GCM auth tags.</p>
+        </div>
+        <div class="sec-card">
+          <div class="layer-label">Authentication Layer</div>
+          <h3>PBKDF2-HMAC-SHA256 (310,000 Iterations)</h3>
+          <p>Master passphrases, recovery secrets, and portable <code>.vault</code> backups use salted PBKDF2 at OWASP-recommended iterations with constant-time verification and a persisted 60-second cooldown after 3 wrong attempts.</p>
+        </div>
+        <div class="sec-card">
+          <div class="layer-label">Device &amp; Binary Layer</div>
+          <h3>FLAG_SECURE, No Auto-Backup &amp; R8</h3>
+          <p>Blocks screenshots and screen recording when enabled, sets <code>android:allowBackup="false"</code>, enforces configurable auto-lock, and ships release builds with R8 minification and obfuscation enabled.</p>
+        </div>
+      </div>
+
+      <div class="sec-note">
+        <strong>About IFSC Lookup &amp; Permissions:</strong> AranSafe requests only <code>USE_BIOMETRIC</code> and <code>INTERNET</code> — never contacts, SMS, call logs, location, or broad storage access. During IFSC lookup, only the public 11-character IFSC code is sent to <code>ifsc.razorpay.com</code>; no account numbers or personal details ever leave your device. Cards store only the last four digits — never CVV or PINs.
+      </div>
+    </div>
+  </section>
+
+  <!-- Screenshots Gallery -->
+  <section id="screenshots">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">App Preview</div>
+        <h2>Clean, calm, distraction-free interface</h2>
+        <p>Built with Kotlin, Jetpack Compose, and Material 3 for fast, native performance on Android 7.0 and newer.</p>
+      </div>
+
+      <div class="shot-grid">
+        <div class="shot">
+          <img src="playstore_assets/screenshots/00_splash_screen.png" alt="AranSafe Splash Screen" />
+          <span>Splash Screen</span>
+        </div>
+        <div class="shot">
+          <img src="playstore_assets/screenshots/02_vault_lock.png" alt="AranSafe Vault Lock Screen" />
+          <span>Biometric &amp; Passphrase Lock</span>
+        </div>
+        <div class="shot">
+          <img src="playstore_assets/screenshots/04_search_vault.png" alt="AranSafe Offline Local Search" />
+          <span>Offline Local Search</span>
+        </div>
+        <div class="shot">
+          <img src="playstore_assets/screenshots/05_security_settings.png" alt="AranSafe Security Settings" />
+          <span>Security Controls</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Specs -->
+  <section class="section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Technical Details</div>
+        <h2>Specifications at a glance</h2>
+      </div>
+
+      <table class="specs-table">
+        <tr><th>Application ID</th><td>com.mrwhiz.aransafe</td></tr>
+        <tr><th>Platform</th><td>Android 7.0+ (API 24 – API 37)</td></tr>
+        <tr><th>Technology Stack</th><td>Kotlin · Jetpack Compose · Material 3 · Room · WorkManager</td></tr>
+        <tr><th>Database Encryption</th><td>SQLCipher 4.6.1 (256-bit key wrapped in Android Keystore)</td></tr>
+        <tr><th>File &amp; Backup Encryption</th><td>AES-256-GCM · PBKDF2-HMAC-SHA256 (310,000 iterations)</td></tr>
+        <tr><th>Google Drive Scope</th><td>https://www.googleapis.com/auth/drive.file (non-sensitive)</td></tr>
+        <tr><th>Document Scanner</th><td>Google ML Kit Document Scanner (up to 20 pages, PDF output)</td></tr>
+        <tr><th>Permissions</th><td>USE_BIOMETRIC · INTERNET</td></tr>
+        <tr><th>Developer</th><td>MrWhiz (mr.whiz1986@gmail.com)</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Frequently Asked Questions</div>
+        <h2>Clear answers about your data and backups</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>Where are my documents actually stored?</summary>
+          <p>Your live vault lives strictly on your phone inside an encrypted SQLCipher database and encrypted app-private attachment folder. If you enable Google Drive Backup, AranSafe writes an encrypted <code>.vault</code> archive only to your own Google Drive — never to developer servers.</p>
+        </details>
+        <details class="faq">
+          <summary>What happens if I share my backup with family members?</summary>
+          <p>You can grant or revoke read-only access to your encrypted Drive backup file for family members' Gmail addresses directly inside AranSafe. Even with Drive access, they cannot open or decrypt the vault without your recovery passphrase.</p>
+        </details>
+        <details class="faq">
+          <summary>Does AranSafe ask for my full card number, CVV, or banking PIN?</summary>
+          <p>No. AranSafe intentionally stores only the last four digits of debit/credit cards for reference and reminds users never to enter CVV numbers, ATM PINs, or netbanking passwords.</p>
+        </details>
+        <details class="faq">
+          <summary>Can I use AranSafe without signing in with Google?</summary>
+          <p>Yes. Choose <strong>Use Offline Only</strong> during setup to use the entire vault locally with zero Google account required. You can still export encrypted <code>.vault</code> backups manually anytime.</p>
+        </details>
+        <details class="faq">
+          <summary>How do I delete my data or request account deletion?</summary>
+          <p>Delete individual records inside the app, erase everything via <strong>Settings → Data Management → Delete Local Vault</strong>, or uninstall the app. If you signed in with Google and want your Firebase Authentication record deleted, follow the steps in our <a href="privacy_policy#5-data-retention--account-deletion" style="color:var(--emerald-600); font-weight:600;">Privacy Policy</a>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="./">
+            <img src="playstore_assets/playstore_icon_512.png" alt="AranSafe" />
+            <span>AranSafe</span>
+          </a>
+          <p>Offline-first encrypted personal document vault for Android. Your documents stay on your phone and your own Google Drive.</p>
+        </div>
+
+        <div class="footer-cols">
+          <div>
+            <h4>Product</h4>
+            <ul>
+              <li><a href="#categories">Categories</a></li>
+              <li><a href="#features">Features</a></li>
+              <li><a href="#security">Security</a></li>
+              <li><a href="#screenshots">Screenshots</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Legal &amp; Support</h4>
+            <ul>
+              <li><a href="privacy_policy">Privacy Policy</a></li>
+              <li><a href="privacy_policy#5-data-retention--account-deletion">Account Deletion</a></li>
+              <li><a href="mailto:mr.whiz1986@gmail.com">mr.whiz1986@gmail.com</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 AranSafe by MrWhiz. All rights reserved.</div>
+        <div>Package: <code>com.mrwhiz.aransafe</code></div>
+      </div>
+    </div>
+  </footer>
+
 </body>
 </html>
