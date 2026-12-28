@@ -79,14 +79,24 @@ We do **not** sell, trade, or share your vault data with advertisers, data broke
 
 ---
 
-## 5. Data Retention & Deletion
+## 5. Data Retention & Account Deletion
 
-You are in complete control of your data:
-- **Delete individual records:** Open any document, card, account, or note and tap **Delete**.
-- **Delete the entire local vault:** Go to **Settings → Data Management → Delete Local Vault**. This permanently erases all local records, encrypted attachments, and settings from your device.
-- **Uninstalling the app:** Removes all app-private encrypted data from your device.
-- **Deleting external backups:** Any `.vault` backup files you saved to Google Drive or device storage must be deleted manually from those locations.
-- **Google account / Firebase data:** If you signed in with Google and would like your Firebase authentication record deleted, contact us at `mr.whiz1986@gmail.com` with the subject line **"AranSafe Data Deletion Request"**.
+You are in complete control of your **AranSafe** (`com.mrwhiz.aransafe`, by **MrWhiz**) data:
+
+### Delete Local Data (No Account Deletion Required)
+- **Delete individual records:** Open any document, card, account, or note and tap **Delete**. This removes it immediately and permanently from your device.
+- **Delete the entire local vault:** Go to **Settings → Data Management → Delete Local Vault**. This immediately and permanently erases all local records, encrypted attachments, family member labels, reminder schedules, and settings from your device.
+- **Uninstalling the app:** Immediately removes all app-private encrypted data from your device.
+- **External backups:** Any `.vault` backup files stored in your Google Drive (`AranSafe/AranSafe_AutoBackup.vault`) or device storage remain under your control and can be deleted manually from your Google Drive.
+
+### Request Account & Associated Data Deletion
+If you signed in with Google (Firebase Authentication) and want your **AranSafe** account record deleted:
+1. Send an email to **`mr.whiz1986@gmail.com`** from the Google account you used to sign in.
+2. Use the subject line: **`AranSafe Account Deletion Request`**.
+3. We will delete your Firebase Authentication record (email address, display name, and user ID) within **7 business days** and confirm by email.
+
+- **Data deleted:** Firebase Authentication record (email, display name, user ID) and, if you delete your local vault, all local records and attachments.
+- **Data kept / retention period:** We retain **zero** vault documents, attachments, or personal data on developer servers. After your deletion request is processed, no account data is retained beyond standard email correspondence logs (deleted upon completion).
 
 ---
 
