@@ -12,7 +12,7 @@
 
 **AranSafe** is an offline-first encrypted personal document vault for Android. Your privacy is the core principle of this app: your documents, identity records, bank & card details, certificates, insurance policies, property records, investments, secure notes, family member labels, and attachments are **encrypted and stored locally on your device**.
 
-We do not operate servers that store your vault contents, we do not run advertisements, and we do not sell or rent your personal data.
+We do not operate servers that store your vault contents, and we do not sell or rent your personal data. The free tier displays ads powered by Google AdMob; an optional one-time **AranSafe Pro** upgrade removes all ads.
 
 ---
 
@@ -40,11 +40,13 @@ If you choose **Continue with Google**, AranSafe uses **Firebase Authentication*
 - Your vault documents, attachments, master passphrase, and recovery secret are **not** uploaded to Firebase.
 - You can use **Use Offline Only** to skip Google Sign-In entirely.
 
-### D. Automatic Encrypted Google Drive Backups & Family Sharing (`drive.file` scope)
-If you connect Google Drive and enable **Automatic Daily Backup**, AranSafe uses the non-sensitive Google Drive **`drive.file`** API scope and Android **`WorkManager`** to:
-- Automatically create and update an AES-256-GCM passphrase-encrypted backup file (`AranSafe/AranSafe_AutoBackup.vault`) inside **your own Google Drive** (respecting your Wi-Fi Only preference).
-- Allow you to **grant or revoke read-only access** to that encrypted backup file for family members' email addresses directly inside the app via Google Drive's Permissions API.
-- **No developer servers ever touch or store your backup files.** AranSafe only ever accesses files it creates itself (`drive.file` scope), and cannot decrypt your `.vault` backup without your recovery passphrase.
+### D. Encrypted Google Drive Backups & Family Sharing (`drive.file` & `drive.readonly` scopes)
+If you connect Google Drive, AranSafe uses Google Drive API scopes to provide zero-backend backups and read-only family sharing directly inside your own Google Drive:
+- **`drive.file` scope (non-sensitive):** Used to create and update your AES-256-GCM passphrase-encrypted full backup (`AranSafe/AranSafe_AutoBackup.vault`) and per-member family share archives (`AranSafe/AranSafe_Shared_<memberId>.vault`), and to grant/revoke read-only permissions for saved family member email addresses via Google Drive's Permissions API.
+- **`drive.readonly` scope (restricted):** Used **strictly** to automatically discover and download encrypted `AranSafe_Shared_*.vault` files shared with your Google account in **Shared with me** so they appear read-only inside AranSafe without manual file picking. AranSafe never reads, modifies, indexes, or transmits any other files in your Google Drive.
+- **Zero-knowledge encryption:** No developer servers ever touch or store your backups or shared archives. Files are encrypted on-device with AES-256-GCM before upload and cannot be decrypted without the backup or family share passphrase.
+
+AranSafe's use and transfer to any other app of information received from Google APIs will adhere to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.
 
 You can also manually export an encrypted `.vault` file locally via Android's system file picker anytime.
 
@@ -52,9 +54,13 @@ You can also manually export an encrypted `.vault` file locally via Android's sy
 When you use **Scan PDF**, scanning is performed using Google Play Services' **ML Kit Document Scanner** on your device. Scanned PDFs are immediately imported into AranSafe's encrypted app-private storage.
 
 ### F. IFSC Code Lookup (`INTERNET` Permission)
-When you enter an 11-character Indian **IFSC code** while adding a bank account, AranSafe sends **only the public IFSC code** over HTTPS to Razorpay's public IFSC lookup endpoint (`https://ifsc.razorpay.com/{IFSC}`) to automatically identify the bank name and branch.
+When using the **India** region and entering an 11-character Indian **IFSC code** while adding a bank account, AranSafe sends **only the public IFSC code** over HTTPS to Razorpay's public IFSC lookup endpoint (`https://ifsc.razorpay.com/{IFSC}`) to automatically identify the bank name and branch.
 - No account number, holder name, or personal information is ever sent in this request.
-- If you are offline, AranSafe falls back to local 4-letter bank prefix detection.
+- If you are offline or using the **International** region, no IFSC lookup request is made.
+
+### G. Advertising (Google AdMob) & In-App Purchases (Google Play Billing)
+- **Google AdMob:** The free version of AranSafe displays banner ads using Google Mobile Ads SDK (AdMob). AdMob may collect device identifiers (including the Android Advertising ID), approximate location (derived from IP), app interaction, and diagnostic data to serve and measure ads. **Vault records, titles, numbers, notes, and attachments are never shared with AdMob.**
+- **Google Play Billing:** AranSafe offers an optional one-time in-app purchase (**AranSafe Pro**) to remove all ads and unlock unlimited vault items. Payments and purchase verification are processed entirely by Google Play; AranSafe does not receive or store your card or payment details.
 
 ---
 
@@ -63,7 +69,8 @@ When you enter an 11-character Indian **IFSC code** while adding a bank account,
 | Permission | Purpose |
 | --- | --- |
 | `USE_BIOMETRIC` | Optional fingerprint/biometric unlock processed locally by Android |
-| `INTERNET` | Optional Google Sign-In (Firebase Auth), ML Kit scanner components, and public IFSC bank/branch lookup |
+| `INTERNET` | Optional Google Sign-In (Firebase Auth), Google Drive backup/family sharing, AdMob ads (free tier), Google Play Billing, ML Kit scanner components, and public IFSC lookup (India region) |
+| `ACCESS_NETWORK_STATE` | Check connectivity before loading ads or syncing Google Drive |
 
 AranSafe does **not** request broad storage, contacts, SMS, call log, or location permissions. File imports and backups use Android's privacy-friendly system document picker.
 
@@ -74,8 +81,11 @@ AranSafe does **not** request broad storage, contacts, SMS, call log, or locatio
 We do **not** sell, trade, or share your vault data with advertisers, data brokers, or analytics networks. The app uses only the following trusted third-party services when you trigger the corresponding features:
 
 - **Google Firebase Authentication & Credential Manager** (optional Google Sign-In) — [Google Privacy Policy](https://policies.google.com/privacy)
+- **Google Drive API** (`drive.file` & `drive.readonly` for user-owned backups and family-shared encrypted `.vault` files) — [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy)
+- **Google AdMob** (banner ads in the free tier) — [Google Advertising Policies](https://policies.google.com/technologies/ads)
+- **Google Play Billing** (optional one-time AranSafe Pro upgrade) — [Google Play Terms](https://play.google.com/intl/en_us/about/play-terms/)
 - **Google Play Services / ML Kit Document Scanner** (multi-page PDF scanning) — [ML Kit Terms & Privacy](https://developers.google.com/ml-kit/terms)
-- **Razorpay Public IFSC API** (`ifsc.razorpay.com`, public bank branch lookup only)
+- **Razorpay Public IFSC API** (`ifsc.razorpay.com`, public bank branch lookup for India region only)
 
 ---
 
